@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueLess Campus - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<header>
+    <h1>QueueLess Campus</h1>
+    <p>Admin Dashboard</p>
+
+</header>
+<a href="token.html">
+    Back to student Token 
+ </a>
+
+<div class="dashboard">
+
+    <div class="top">
+        <h2>Queue Management</h2>
+        <button onclick="goLive()">🟢 Go Live</button>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Current Token</h3>
+            <p id="currentToken">No Token</p>
+        </div>
+
+        <div class="card">
+            <h3>Waiting</h3>
+            <p id="waitingCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Status</h3>
+            <p id="status">Offline</p>
+        </div>
+
+    </div>
+
+    <div class="queue-box">
+
+        <h2>Current Queue</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Token</th>
+                    <th>Department</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="queueTable">
+                <tr>
+                    <td>A-001</td>
+                    <td>Accounts</td>
+                    <td>Fee Payment</td>
+                    <td>Waiting</td>
+                </tr>
+
+                <tr>
+                    <td>A-002</td>
+                    <td>Admission</td>
+                    <td>Admission Enquiry</td>
+                    <td>Waiting</td>
+                </tr>
+                <tr>
+                    <td>A-003</td>
+                    <td>Examination</td>
+                    <td>Exam Enquiry</td>
+                    <td>Waiting</td>
+                </tr>
+                <tr>
+                    <td>A-004</td>
+                    <td>Scholarship</td>
+                    <td>Scholarship Enquiry</td>
+                    <td>Waiting</td>
+                </tr>
+                <tr>
+                    <td>A-005</td>
+                    <td>Admission</td>
+                    <td>Admission Enquiry</td>
+                    <td>Waiting</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="controls">
+
+        <button onclick="callNext()">📢 Call Next</button>
+
+        <button onclick="skipToken()">⏭️ Skip</button>
+
+        <button onclick="completeToken()">✅ Complete</button>
+
+    </div>
+
+</div>
+<script>
+    const token=localStorage.getItem("CurrentToken");
+    document.getElementById("currentToken").textContent = token || "No Token;" 
+    
+    </script>
+
+
+<script src="admin.js"></script>
+<script src="QueueLessCampus.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueLess Campus - College Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2563eb;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .info {
+            margin-top: 25px;
+            padding: 15px;
+            background: #eff6ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #666;
+        }
+    </style>
+    <link rel ="stylesheet" href="style.css"
+    /* ===== RESET ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: hwb(272 13% 36%);
+    color: #222;
+    min-height: 100vh;
+}
+
+
+/* ===== HEADER ===== */
+
+header {
+    background: #2563eb;
+    color: rgb(143, 39, 105);
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    background: rgb(23, 53, 161);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2563eb;
+    font-size: 25px;
+}
+
+
+/* ===== LABEL ===== */
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+
+/* ===== SELECT ===== */
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 10px;
+    background: rgb(19, 118, 127);
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #2563eb;
+}
+
+
+/* ===== BUTTON ===== */
+
+button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* ===== WAITING TIME BOX ===== */
+
+.info {
+    margin-top: 25px;
+    padding: 18px;
+    background: #154c93;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.info p {
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.info h3 {
+    color: #2563eb;
+    font-size: 22px;
+}
+
+
+/* ===== FOOTER ===== */
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 18px;
+    color: #666;
+    font-size: 14px;
+}
+
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+        padding: 25px 20px;
+    }
+
+    .container h2 {
+        font-size: 22px;
+    }
+
+    select {
+        font-size: 15px;
+    }
+
+    button {
+        font-size: 16px;
+    }
+}
+</head>
+
+<body>
+
+    <header>
+        <h1>🎓 QUEUE LESS  Campus </h1>
+        <p>College Management Queue System</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Generate Your Token</h2>
+
+        <label for="department">Select Department</label>
+
+        <select id="department">
+            <option value="">-- Select Department --</option>
+            <option value="Admission">Admission Department</option>
+            <option value="Accounts">Accounts Department</option>
+            <option value="Examination">Examination Department</option>
+            <option value="Scholarship">Scholarship Department</option>
+            <option value="Library">Library</option>
+        </select>
+
+        <label for="service">Select Service</label>
+
+        <select id="service">
+            <option value="">-- Select Service --</option>
+            <option value="Admission Enquiry">Admission Enquiry</option>
+            <option value="Fee Payment">Fee Payment</option>
+            <option value="Exam Form">Exam Form</option>
+            <option value="Scholarship">Scholarship</option>
+            <option value="Book Issue">Book Issue</option>
+        </select>
+
+        <button onclick="generateToken()">
+            Generate Token
+        </button>
+        <p id ="TokenResult"></p>
+
+        <div class="info">
+            <p>⏱️ Estimated Waiting Time</p>
+            <h3 id="waitingTime">-- Minutes</h3>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 QueueLess Campus | College Management System
+    </footer>
+
+    <script>
+
+        function generateToken() {
+
+            let department = document.getElementById("department").value;
+            let service = document.getElementById("service").value;
+
+            if (department === "" || service === "") {
+                alert("Please select Department and Service");
+                return;
+            }
+
+            // Temporary token for frontend testing
+            let tokenNumber = "A-" + Math.floor(100 + Math.random() * 900);
+
+            let waitingTime = Math.floor(10 + Math.random() * 20);
+
+            // Save data for token.html
+            localStorage.setItem("token", tokenNumber);
+            localStorage.setItem("department", department);
+            localStorage.setItem("service", service);
+            localStorage.setItem("waitingTime", waitingTime);
+
+            // Open token page
+            window.location.href = "token.html";
+        }
+
+    </script>
+    <script src="javascript.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QueueLess Campus - Your Token</title>
+
+    <link rel="stylesheet" href="token.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎓 QueueLess Campus</h1>
+        <p>Your Queue Token</p>
+
+    </header>
+
+    <div class="token-container">
+
+        <h2>Your Token</h2>
+
+        <div class="token-number" id="tokenNumber">
+        </div>
+
+        <div class="details">
+
+            <p>
+                <strong>Department:</strong>
+                <span id="department">---</span>
+            </p>
+
+            <p>
+                <strong>Service:</strong>
+                <span id="service">---</span>
+            </p>
+
+            <p>
+                <strong>Estimated Waiting:</strong>
+                <span id="waitingTime">---</span> minutes
+            </p>
+
+        </div>
+
+        <div class="status">
+            🟢 Token Generated Successfully
+        </div>
+
+        <button onclick="goHome()">
+            Generate Another Token
+        </button>
+        <a href="admin.html" style="text-decoration: none;">
+             <button onclick="showSection('admin.html')">
+            Admin Dashboard 
+        </button>
+
+
+        </a>
+    
+    </div>
+
+    <footer>
+        © 2026 QueueLess Campus
+    </footer>
+
+    <script src="token.js" ></script>
+
+</body>
+
+</html>

@@ -1,0 +1,168 @@
+/* ===== RESET ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: hwb(272 13% 36%);
+    color: #222;
+    min-height: 100vh;
+}
+
+
+/* ===== HEADER ===== */
+
+header {
+    background: #2563eb;
+    color: rgb(143, 39, 105);
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    background: rgb(23, 53, 161);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2563eb;
+    font-size: 25px;
+}
+
+
+/* ===== LABEL ===== */
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+
+/* ===== SELECT ===== */
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 10px;
+    background: rgb(19, 118, 127);
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #2563eb;
+}
+
+
+/* ===== BUTTON ===== */
+
+button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* ===== WAITING TIME BOX ===== */
+
+.info {
+    margin-top: 25px;
+    padding: 18px;
+    background: #154c93;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.info p {
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.info h3 {
+    color: #2563eb;
+    font-size: 22px;
+}
+
+
+/* ===== FOOTER ===== */
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 18px;
+    color: #666;
+    font-size: 14px;
+}
+
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+        padding: 25px 20px;
+    }
+
+    .container h2 {
+        font-size: 22px;
+    }
+
+    select {
+        font-size: 15px;
+    }
+
+    button {
+        font-size: 16px;
+    }
+}
